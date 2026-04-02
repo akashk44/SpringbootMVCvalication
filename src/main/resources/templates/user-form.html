@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th = "http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User form</title>
+</head>
+<body>
+<h2>User registration</h2>
+<form th:action="@{/register}" th:object="${user}" method="post">
+    Username: <input type="text" th:field="*{username}"/><br>
+    <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span><br>
+    Email : <input type="text" th:field="*{email}"/><br>
+    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span><br>
+    Mobile : <input type="text" th:field="*{mobile}"/><br>
+    <span th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></span><br>
+    Gender : <input type="radio" th:field="*{gender}" value="Male"/> Male
+             <input type="radio" th:field="*{gender}" value="Female"/> Female<br>
+    <span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span><br>
+    DOB : <input type="date" th:field="*{dob}" /><br>
+    <span th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}"></span><br>
+    <button type="submit">Register</button>
+
+</form>
+</body>
+</html>
